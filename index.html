@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Humza Muhammad — Lead Data Architect | Senior Data Engineer</title>
+<meta name="description" content="Lead Data Architect and Senior Data Engineer with 9+ years building enterprise lakehouses, real-time streaming platforms, and governed analytics across AWS, Azure, and GCP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cobalt:#3b82f6; --cobalt-bright:#60a5fa; --emerald:#10b981; --emerald-bright:#34d399;
+  --amber:#f59e0b; --amber-bright:#fbbf24; --cyan:#22d3ee;
+  --radius:14px; --maxw:1180px;
+}
+html[data-theme="dark"]{
+  --bg:#050a14; --bg2:#081120; --panel:rgba(10,22,44,.72); --panel-solid:#0a162c;
+  --ink:#e8f0fe; --muted:#93a7c9; --faint:#5b729e;
+  --line:rgba(96,165,250,.16); --line-strong:rgba(96,165,250,.34);
+  --grid:rgba(59,130,246,.07); --glow:0 0 24px rgba(59,130,246,.35);
+  --chip:rgba(59,130,246,.10);
+}
+html[data-theme="light"]{
+  --bg:#eef3fb; --bg2:#e2ebf9; --panel:rgba(255,255,255,.82); --panel-solid:#ffffff;
+  --ink:#0a1a33; --muted:#3d5578; --faint:#6b84a8;
+  --line:rgba(37,99,235,.18); --line-strong:rgba(37,99,235,.38);
+  --grid:rgba(37,99,235,.08); --glow:0 0 24px rgba(37,99,235,.22);
+  --chip:rgba(37,99,235,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--ink);
+  overflow-x:hidden; transition:background .4s,color .4s;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%, #000 30%, transparent 100%);
+}
+.mono{font-family:'JetBrains Mono',monospace}
+h1,h2,h3,.disp{font-family:'Space Grotesk',sans-serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px;position:relative;z-index:1}
+::selection{background:var(--cobalt);color:#fff}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed; top:0; left:0; right:0; z-index:50;
+  backdrop-filter:blur(14px); background:color-mix(in srgb, var(--bg) 72%, transparent);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;letter-spacing:.04em}
+.logo-mark{
+  width:34px;height:34px;border:1.5px solid var(--cobalt);border-radius:8px;display:grid;place-items:center;
+  font-family:'JetBrains Mono';font-size:13px;color:var(--cobalt-bright);box-shadow:var(--glow);
+  background:var(--chip);
+}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-family:'JetBrains Mono';font-size:12px;letter-spacing:.08em}
+.nav-links a{color:var(--muted);transition:color .25s}
+.nav-links a:hover{color:var(--cobalt-bright)}
+.status-dot{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono';font-size:11px;color:var(--emerald-bright)}
+.status-dot i{width:8px;height:8px;border-radius:50%;background:var(--emerald);box-shadow:0 0 10px var(--emerald);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.theme-btn{
+  border:1px solid var(--line-strong);background:var(--chip);color:var(--ink);border-radius:8px;
+  padding:7px 12px;font-family:'JetBrains Mono';font-size:11px;cursor:pointer;letter-spacing:.06em;transition:.25s;
+}
+.theme-btn:hover{box-shadow:var(--glow);border-color:var(--cobalt)}
+.burger{display:none;margin-left:auto;background:none;border:1px solid var(--line-strong);border-radius:8px;color:var(--ink);padding:7px 11px;cursor:pointer;font-family:'JetBrains Mono'}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;padding:150px 0 60px;overflow:hidden}
+#packets{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.9}
+.hero-fade{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,transparent 55%,var(--bg) 100%)}
+.hero .wrap{z-index:2}
+.kicker{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.28em;color:var(--cobalt-bright);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--cobalt)}
+.hero h1{font-size:clamp(44px,7.5vw,84px);line-height:1.02;margin:18px 0 8px;font-weight:700}
+.hero h1 .grad{background:linear-gradient(92deg,var(--cobalt-bright),var(--cyan) 55%,var(--emerald-bright));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role-line{font-family:'JetBrains Mono';font-size:clamp(12px,2vw,15px);letter-spacing:.14em;color:var(--amber-bright);margin-bottom:20px}
+.tagline{max-width:760px;font-size:clamp(16px,2.2vw,19px);line-height:1.65;color:var(--muted)}
+.tagline b{color:var(--ink);font-weight:600}
+.hero-cta{display:flex;gap:14px;margin:30px 0 44px;flex-wrap:wrap}
+.btn{
+  font-family:'JetBrains Mono';font-size:13px;letter-spacing:.06em;padding:13px 22px;border-radius:10px;
+  border:1px solid var(--cobalt);cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:9px;
+}
+.btn.primary{background:linear-gradient(135deg,var(--cobalt),#2563eb);color:#fff;box-shadow:0 6px 24px rgba(59,130,246,.4)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(59,130,246,.55)}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--emerald);box-shadow:0 0 18px rgba(16,185,129,.3);transform:translateY(-2px)}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.stat{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 14px;
+  backdrop-filter:blur(8px);transition:.3s;position:relative;overflow:hidden;
+}
+.stat::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cobalt),var(--emerald))}
+.stat:hover{transform:translateY(-4px);border-color:var(--line-strong);box-shadow:var(--glow)}
+.stat .num{font-family:'Space Grotesk';font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink)}
+.stat .num .unit{color:var(--cobalt-bright);font-size:.62em}
+.stat .lbl{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.1em;color:var(--muted);margin-top:5px;text-transform:uppercase;line-height:1.5}
+.stat .src{font-family:'JetBrains Mono';font-size:9px;color:var(--faint);margin-top:3px}
+
+/* telemetry console */
+.console{
+  margin-top:26px;background:rgba(2,8,20,.88);border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:14px 18px;font-family:'JetBrains Mono';font-size:12px;color:#7ee2b8;overflow:hidden;position:relative;
+}
+html[data-theme="light"] .console{background:#0a1a33;color:#7ee2b8}
+.console-head{display:flex;justify-content:space-between;color:#5b729e;font-size:10px;letter-spacing:.14em;margin-bottom:9px}
+.console-head .ok{color:var(--emerald-bright)}
+#telemetry{min-height:74px;line-height:1.75;white-space:pre-wrap}
+#telemetry .t-dim{color:#5b729e}
+#telemetry .t-amber{color:var(--amber-bright)}
+#telemetry .t-blue{color:var(--cobalt-bright)}
+.cursor{display:inline-block;width:8px;height:14px;background:#7ee2b8;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ticker */
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:13px 0;background:var(--panel);position:relative;z-index:1}
+.ticker-track{display:flex;gap:0;width:max-content;animation:tick 38s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker span{font-family:'JetBrains Mono';font-size:12px;letter-spacing:.16em;color:var(--muted);padding:0 20px;white-space:nowrap}
+.ticker span i{color:var(--cobalt-bright);font-style:normal;margin-right:20px}
+
+/* ---------- SECTIONS ---------- */
+section{padding:86px 0 10px;position:relative;z-index:1}
+.sec-head{margin-bottom:34px}
+.sec-tag{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.26em;color:var(--cobalt-bright)}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px);margin:10px 0 10px;font-weight:700}
+.sec-head p{color:var(--muted);max-width:720px;line-height:1.65;font-size:15.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* flow strip */
+.flow-strip{
+  display:flex;align-items:center;gap:0;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px 18px;overflow-x:auto;backdrop-filter:blur(8px);
+}
+.flow-node{
+  flex:0 0 auto;text-align:center;padding:12px 16px;border:1px solid var(--line-strong);border-radius:10px;
+  font-family:'JetBrains Mono';font-size:12px;letter-spacing:.1em;background:var(--chip);position:relative;transition:.3s;
+}
+.flow-node small{display:block;font-size:9.5px;color:var(--muted);margin-top:4px;letter-spacing:.05em}
+.flow-node.n-ingest{border-color:var(--cobalt);color:var(--cobalt-bright)}
+.flow-node.n-wh{border-color:var(--cyan);color:var(--cyan)}
+.flow-node.n-gov{border-color:var(--emerald);color:var(--emerald-bright)}
+.flow-node.n-serve{border-color:var(--amber);color:var(--amber-bright)}
+.flow-link{flex:1 1 40px;min-width:34px;height:2px;position:relative;background:linear-gradient(90deg,var(--cobalt),var(--emerald));opacity:.55}
+.flow-link::after{
+  content:"";position:absolute;top:50%;left:0;width:9px;height:9px;border-radius:50%;margin-top:-4.5px;
+  background:#fff;box-shadow:0 0 12px var(--cyan),0 0 4px #fff;animation:travel 2.6s linear infinite;
+}
+.flow-link:nth-of-type(4)::after{animation-delay:.85s}
+.flow-link:nth-of-type(6)::after{animation-delay:1.7s}
+@keyframes travel{from{left:0;opacity:0}12%{opacity:1}88%{opacity:1}to{left:calc(100% - 9px);opacity:0}}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin-top:14px;font-family:'JetBrains Mono';font-size:10.5px;color:var(--muted);letter-spacing:.08em}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+</style>
+</head>
+<body>
+<style>
+/* ---------- BLUEPRINTS ---------- */
+.bp-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bp-tab{
+  font-family:'JetBrains Mono';font-size:12px;letter-spacing:.05em;padding:11px 16px;border-radius:10px;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--muted);transition:.25s;text-align:left;
+}
+.bp-tab small{display:block;font-size:9.5px;color:var(--faint);margin-top:3px;letter-spacing:.12em}
+.bp-tab:hover{color:var(--ink);border-color:var(--cobalt)}
+.bp-tab.active{background:linear-gradient(135deg,rgba(59,130,246,.22),rgba(16,185,129,.14));color:var(--ink);border-color:var(--cobalt);box-shadow:var(--glow)}
+.bp-panel{display:none}
+.bp-panel.active{display:block;animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.bp-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:16px}
+.bp-diagram{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;backdrop-filter:blur(8px);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:26px 26px;
+}
+.bp-title{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.18em;color:var(--cobalt-bright);margin-bottom:4px}
+.bp-name{font-family:'Space Grotesk';font-size:21px;font-weight:700;margin-bottom:16px}
+.bp-flow{display:flex;flex-direction:column;gap:0}
+.bp-stage{
+  display:flex;align-items:center;gap:14px;padding:13px 15px;border:1px solid var(--line-strong);border-radius:11px;
+  background:var(--panel-solid);cursor:pointer;transition:.25s;position:relative;text-align:left;width:100%;color:var(--ink);
+  font-family:inherit;
+}
+.bp-stage:hover{transform:translateX(5px);box-shadow:var(--glow)}
+.bp-stage.sel{border-color:var(--amber);box-shadow:0 0 18px rgba(245,158,11,.3)}
+.bp-stage .st-tag{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.16em;padding:4px 8px;border-radius:5px;flex:0 0 auto}
+.st-ingest{background:rgba(59,130,246,.16);color:var(--cobalt-bright);border:1px solid var(--cobalt)}
+.st-stream{background:rgba(34,211,238,.13);color:var(--cyan);border:1px solid var(--cyan)}
+.st-wh{background:rgba(96,165,250,.13);color:var(--cobalt-bright);border:1px solid var(--cobalt-bright)}
+.st-gov{background:rgba(16,185,129,.14);color:var(--emerald-bright);border:1px solid var(--emerald)}
+.st-serve{background:rgba(245,158,11,.14);color:var(--amber-bright);border:1px solid var(--amber)}
+.bp-stage .st-name{font-family:'Space Grotesk';font-weight:600;font-size:15px}
+.bp-stage .st-sub{font-size:12px;color:var(--muted);margin-top:2px;line-height:1.45}
+.bp-stage .st-arrow{margin-left:auto;color:var(--faint);font-family:'JetBrains Mono';font-size:14px;flex:0 0 auto}
+.bp-connector{width:2px;height:20px;margin-left:42px;background:linear-gradient(180deg,var(--cobalt),var(--emerald));position:relative;opacity:.7}
+.bp-connector::after{content:"";position:absolute;left:50%;top:0;width:7px;height:7px;border-radius:50%;margin-left:-3.5px;background:#fff;box-shadow:0 0 9px var(--cyan);animation:drop 2.2s linear infinite}
+@keyframes drop{from{top:0;opacity:0}20%{opacity:1}to{top:calc(100% - 7px);opacity:0}}
+.bp-side{display:flex;flex-direction:column;gap:16px}
+.spec-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;backdrop-filter:blur(8px);flex:1}
+.spec-card h4{font-family:'JetBrains Mono';font-size:10.5px;letter-spacing:.2em;color:var(--amber-bright);margin-bottom:8px}
+.spec-card h3{font-size:19px;margin-bottom:9px}
+.spec-card p{color:var(--muted);font-size:14px;line-height:1.65}
+.spec-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{font-family:'JetBrains Mono';font-size:10.5px;padding:5px 10px;border-radius:20px;border:1px solid var(--line-strong);background:var(--chip);color:var(--ink)}
+.spec-metric{margin-top:16px;border-top:1px dashed var(--line-strong);padding-top:13px}
+.spec-metric .m-num{font-family:'Space Grotesk';font-size:26px;font-weight:700;color:var(--emerald-bright)}
+.spec-metric .m-lbl{font-family:'JetBrains Mono';font-size:10px;color:var(--muted);letter-spacing:.08em;margin-top:3px;text-transform:uppercase}
+.bp-log{background:rgba(2,8,20,.9);border:1px solid var(--line-strong);border-radius:var(--radius);padding:15px 17px;font-family:'JetBrains Mono';font-size:11.5px;color:#7ee2b8;line-height:1.8;min-height:118px}
+html[data-theme="light"] .bp-log{background:#0a1a33}
+.bp-log .lg-head{color:#5b729e;font-size:9.5px;letter-spacing:.16em;margin-bottom:7px}
+.bp-log .lg-amber{color:var(--amber-bright)}
+.bp-log .lg-blue{color:var(--cobalt-bright)}
+.bp-log .lg-dim{color:#5b729e}
+
+/* ---------- EXPERIENCE ---------- */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
+.filter-btn{
+  font-family:'JetBrains Mono';font-size:11.5px;letter-spacing:.05em;padding:9px 15px;border-radius:22px;cursor:pointer;
+  border:1px solid var(--line-strong);background:var(--panel);color:var(--muted);transition:.25s;
+}
+.filter-btn:hover{color:var(--ink);border-color:var(--cobalt)}
+.filter-btn.active{background:var(--cobalt);color:#fff;border-color:var(--cobalt);box-shadow:0 4px 16px rgba(59,130,246,.4)}
+.job{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:16px;backdrop-filter:blur(8px);transition:.3s}
+.job:hover{border-color:var(--line-strong);box-shadow:var(--glow)}
+.job-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:4px}
+.job-head h3{font-size:22px}
+.job-role{font-family:'JetBrains Mono';font-size:12px;color:var(--amber-bright);letter-spacing:.06em}
+.job-date{margin-left:auto;font-family:'JetBrains Mono';font-size:11.5px;color:var(--muted);border:1px solid var(--line-strong);padding:5px 11px;border-radius:16px}
+.job-metrics{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0 6px}
+.job-metrics .jm{font-family:'JetBrains Mono';font-size:10.5px;padding:6px 11px;border-radius:8px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);color:var(--emerald-bright)}
+.job ul{list-style:none;margin-top:10px}
+.job li{padding:8px 0 8px 24px;position:relative;color:var(--muted);font-size:14.5px;line-height:1.65;border-top:1px dashed var(--line);transition:.3s}
+.job li::before{content:"▸";position:absolute;left:4px;color:var(--cobalt-bright)}
+.job li.dim{opacity:.28}
+.job li.hl{color:var(--ink)}
+.job li.hl::before{color:var(--amber-bright)}
+
+/* ---------- SKILLS ---------- */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;backdrop-filter:blur(8px);transition:.3s;position:relative;overflow:hidden}
+.skill-card::before{content:"";position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--cobalt),var(--emerald))}
+.skill-card:hover{transform:translateY(-4px);box-shadow:var(--glow);border-color:var(--line-strong)}
+.skill-card .sk-tag{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.2em;color:var(--cobalt-bright)}
+.skill-card h3{font-size:16.5px;margin:8px 0 12px;line-height:1.35}
+.skill-card .spec-chips{margin-top:0}
+.skill-card .chip{font-size:10px;padding:4px 9px}
+
+/* ---------- CERTS / EDU ---------- */
+.certs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cert{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;backdrop-filter:blur(8px);transition:.3s;text-align:left}
+.cert:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:0 0 20px rgba(245,158,11,.22)}
+.cert .c-tag{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.18em;color:var(--amber-bright)}
+.cert h3{font-size:16px;margin:9px 0 6px;line-height:1.4}
+.cert p{font-size:12.5px;color:var(--muted);line-height:1.55}
+.edu{margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;backdrop-filter:blur(8px)}
+.edu .e-mark{width:52px;height:52px;border:1.5px solid var(--emerald);border-radius:12px;display:grid;place-items:center;font-family:'JetBrains Mono';color:var(--emerald-bright);font-size:15px;background:rgba(16,185,129,.1)}
+.edu h3{font-size:18px}
+.edu p{color:var(--muted);font-size:13.5px;margin-top:3px}
+.edu .e-date{margin-left:auto;font-family:'JetBrains Mono';font-size:12px;color:var(--muted)}
+
+/* ---------- CONTACT ---------- */
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:16px}
+.contact-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;backdrop-filter:blur(8px)}
+.contact-row{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px dashed var(--line)}
+.contact-row:last-child{border-bottom:none}
+.contact-row .ic{width:38px;height:38px;border:1px solid var(--line-strong);border-radius:9px;display:grid;place-items:center;font-family:'JetBrains Mono';font-size:13px;color:var(--cobalt-bright);background:var(--chip);flex:0 0 auto}
+.contact-row .cl{font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+.contact-row .cv{font-size:14.5px;font-weight:600;margin-top:2px;word-break:break-all}
+.contact-row a.cv:hover{color:var(--cobalt-bright)}
+.copy-btn{margin-left:auto;font-family:'JetBrains Mono';font-size:10px;padding:6px 10px;border-radius:7px;border:1px solid var(--line-strong);background:var(--chip);color:var(--muted);cursor:pointer;flex:0 0 auto}
+.copy-btn:hover{color:var(--ink);border-color:var(--cobalt)}
+form .f-row{margin-bottom:14px}
+form label{font-family:'JetBrains Mono';font-size:10px;letter-spacing:.16em;color:var(--muted);display:block;margin-bottom:7px;text-transform:uppercase}
+form input,form select,form textarea{
+  width:100%;background:var(--panel-solid);border:1px solid var(--line-strong);border-radius:10px;color:var(--ink);
+  padding:12px 14px;font-family:'Inter';font-size:14.5px;transition:.25s;outline:none;
+}
+form input:focus,form select:focus,form textarea:focus{border-color:var(--cobalt);box-shadow:var(--glow)}
+form textarea{min-height:118px;resize:vertical}
+.form-note{font-family:'JetBrains Mono';font-size:10.5px;color:var(--faint);margin-top:10px;line-height:1.6}
+footer{border-top:1px solid var(--line);margin-top:80px;padding:30px 0 40px;position:relative;z-index:1}
+.foot-in{display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-family:'JetBrains Mono';font-size:11.5px;color:var(--muted)}
+.foot-in .right{margin-left:auto}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1020px){
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .skills-grid,.certs-grid{grid-template-columns:repeat(2,1fr)}
+  .bp-grid,.contact-grid{grid-template-columns:1fr}
+}
+@media(max-width:680px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:16px 22px;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .status-dot{display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .skills-grid,.certs-grid{grid-template-columns:1fr}
+  .hero{padding-top:118px}
+  .job-date{margin-left:0}
+  .edu .e-date{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+
+<nav>
+  <div class="nav-in">
+    <a class="logo" href="#top"><span class="logo-mark">HM</span> HUMZA&nbsp;MUHAMMAD</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#blueprints">BLUEPRINTS</a>
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#skills">CAPABILITIES</a>
+      <a href="#credentials">CREDENTIALS</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+    <span class="status-dot"><i></i>SYSTEMS NOMINAL</span>
+    <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">◐ DARK</button>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="packets"></canvas>
+  <div class="hero-fade"></div>
+  <div class="wrap">
+    <div class="kicker">LEAD DATA ARCHITECT // SENIOR DATA ENGINEER</div>
+    <h1>Humza <span class="grad">Muhammad</span></h1>
+    <div class="role-line">MULTI-CLOUD LAKEHOUSE · REAL-TIME STREAMING · GOVERNED ANALYTICS</div>
+    <p class="tagline">Lead Data Engineer and Data Architect with <b>9+ years</b> designing, developing, and modernizing enterprise data platforms across <b>AWS, Azure, and Google Cloud</b> — building scalable ETL/ELT pipelines, cloud data warehouses, lakehouse architectures, and real-time streaming solutions that stay secure, reliable, and analytics-ready.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#blueprints">▸ EXPLORE ARCHITECTURE BLUEPRINTS</a>
+      <a class="btn ghost" href="#contact">OPEN DISPATCH CHANNEL</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="num"><span data-count="9">0</span><span class="unit">+ YRS</span></div><div class="lbl">Data Engineering Experience</div><div class="src">2017 — PRESENT</div></div>
+      <div class="stat"><div class="num"><span data-count="10">0</span><span class="unit">M/DAY</span></div><div class="lbl">Healthcare Records Processed</div><div class="src">STEER HEALTH</div></div>
+      <div class="stat"><div class="num">−<span data-count="35">0</span><span class="unit">%</span></div><div class="lbl">Snowflake Platform Cost</div><div class="src">APTASK</div></div>
+      <div class="stat"><div class="num">~$<span data-count="1">0</span><span class="unit">M/YR</span></div><div class="lbl">Cloud Cost Savings</div><div class="src">BANNER HEALTH</div></div>
+      <div class="stat"><div class="num"><span data-count="50">0</span><span class="unit">+</span></div><div class="lbl">Enterprise Systems Integrated</div><div class="src">BANNER HEALTH</div></div>
+      <div class="stat"><div class="num">&lt;<span data-count="5">0</span><span class="unit"> SEC</span></div><div class="lbl">Streaming Alert Latency</div><div class="src">APTASK · FROM ~5 MIN</div></div>
+    </div>
+    <div class="console">
+      <div class="console-head"><span>SYSTEM TELEMETRY CONSOLE</span><span class="ok">● PIPELINES HEALTHY</span></div>
+      <div id="telemetry"></div>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<section id="topology">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag">FIG 01 // REFERENCE DATA TOPOLOGY</div>
+      <h2>Ingest → Warehouse → Govern → Serve</h2>
+      <p>Every platform in this portfolio follows the same governed spine: capture data where it is born, land it in a lakehouse built for scale, wrap it in quality and lineage controls, and serve it to analytics and AI consumers.</p>
+    </div>
+    <div class="flow-strip">
+      <div class="flow-node n-ingest">INGEST<small>Kafka · CDC · APIs · Batch</small></div>
+      <div class="flow-link"></div>
+      <div class="flow-node n-wh">WAREHOUSE<small>Databricks · Snowflake · Delta</small></div>
+      <div class="flow-link"></div>
+      <div class="flow-node n-gov">GOVERN<small>Quality · Lineage · RBAC</small></div>
+      <div class="flow-link"></div>
+      <div class="flow-node n-serve">SERVE<small>BI · Semantic Layers · ML</small></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--cobalt)"></i>COBALT = INGEST / LAKEHOUSE</span>
+      <span><i style="background:var(--emerald)"></i>EMERALD = GOVERNANCE / QUALITY</span>
+      <span><i style="background:var(--amber)"></i>AMBER = ANALYTICS / AI</span>
+    </div>
+  </div>
+</section>
+
+<section id="blueprints">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag">02 // INTERACTIVE SYSTEM BLUEPRINTS STUDIO</div>
+      <h2>Flagship Enterprise Architectures</h2>
+      <p>Select any of the three production architectures from Humza's career, then click any pipeline stage to inspect its engineering specifications, stack, and the measured outcome it produced.</p>
+    </div>
+    <div class="bp-tabs" role="tablist">
+      <button class="bp-tab active" data-bp="bp1">BLUEPRINT 01 — APTASK<small>ENTERPRISE HEALTHCARE LAKEHOUSE · 2023—PRESENT</small></button>
+      <button class="bp-tab" data-bp="bp2">BLUEPRINT 02 — BANNER HEALTH<small>LEGACY → LAKEHOUSE MODERNIZATION · 2021—2023</small></button>
+      <button class="bp-tab" data-bp="bp3">BLUEPRINT 03 — STEER HEALTH<small>REAL-TIME CDC INTEGRATION PLATFORM · 2017—2020</small></button>
+    </div>
+
+    <!-- BP1 ApTask -->
+    <div class="bp-panel active" id="bp1">
+      <div class="bp-grid">
+        <div class="bp-diagram">
+          <div class="bp-title">BLUEPRINT 01 // APTASK — LEAD DATA ENGINEER</div>
+          <div class="bp-name">Enterprise Healthcare Lakehouse &amp; Streaming Platform</div>
+          <div class="bp-flow">
+            <button class="bp-stage sel" data-stage="a1"><span class="st-tag st-ingest">INGEST</span><span><span class="st-name">Clinical, Claims &amp; Payer Sources</span><span class="st-sub">Epic · Cerner · enterprise apps · APIs</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="a2"><span class="st-tag st-stream">STREAM</span><span><span class="st-name">Real-Time Streaming Core</span><span class="st-sub">Kafka · Apache Flink · GCP Dataflow · Spark</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="a3"><span class="st-tag st-wh">WAREHOUSE</span><span><span class="st-name">Lakehouse &amp; Warehouse Layer</span><span class="st-sub">Databricks · Delta Lake · Snowflake</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="a4"><span class="st-tag st-gov">GOVERN</span><span><span class="st-name">Governance &amp; Quality Mesh</span><span class="st-sub">Data Mesh · contracts · OpenMetadata · dbt tests</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="a5"><span class="st-tag st-serve">SERVE</span><span><span class="st-name">Semantic Analytics Layer</span><span class="st-sub">Dimensional models · Power BI · Looker</span></span><span class="st-arrow">▸</span></button>
+          </div>
+        </div>
+        <div class="bp-side">
+          <div class="spec-card" id="spec-a"></div>
+          <div class="bp-log"><div class="lg-head">TELEMETRY // APTASK PLATFORM</div><div id="log-a"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BP2 Banner -->
+    <div class="bp-panel" id="bp2">
+      <div class="bp-grid">
+        <div class="bp-diagram">
+          <div class="bp-title">BLUEPRINT 02 // BANNER HEALTH — SENIOR DATA ENGINEER</div>
+          <div class="bp-name">Legacy Cloud → Delta Lakehouse Modernization</div>
+          <div class="bp-flow">
+            <button class="bp-stage sel" data-stage="b1"><span class="st-tag st-ingest">INGEST</span><span><span class="st-name">50+ Enterprise Systems</span><span class="st-sub">Airflow · Informatica · dbt integration fabric</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="b2"><span class="st-tag st-stream">STREAM</span><span><span class="st-name">Batch &amp; Streaming Pipelines</span><span class="st-sub">PySpark · Kafka · Flink · AWS Kinesis</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="b3"><span class="st-tag st-wh">WAREHOUSE</span><span><span class="st-name">Databricks Delta Lakehouse + Snowflake</span><span class="st-sub">Modernized from legacy AWS / Azure estates</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="b4"><span class="st-tag st-gov">GOVERN</span><span><span class="st-name">Catalog, Lineage &amp; Observability</span><span class="st-sub">Collibra · Unity Catalog · Monte Carlo · Datadog</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="b5"><span class="st-tag st-serve">SERVE</span><span><span class="st-name">ML &amp; Analytics Delivery</span><span class="st-sub">MLflow · Feature Store · Delta Live Tables</span></span><span class="st-arrow">▸</span></button>
+          </div>
+        </div>
+        <div class="bp-side">
+          <div class="spec-card" id="spec-b"></div>
+          <div class="bp-log"><div class="lg-head">TELEMETRY // BANNER PLATFORM</div><div id="log-b"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BP3 Steer -->
+    <div class="bp-panel" id="bp3">
+      <div class="bp-grid">
+        <div class="bp-diagram">
+          <div class="bp-title">BLUEPRINT 03 // STEER HEALTH — ETL &amp; DATA WAREHOUSE ENGINEER</div>
+          <div class="bp-name">Real-Time Healthcare CDC &amp; Warehouse Platform</div>
+          <div class="bp-flow">
+            <button class="bp-stage sel" data-stage="c1"><span class="st-tag st-ingest">INGEST</span><span><span class="st-name">CDC Capture Layer</span><span class="st-sub">Debezium · Kafka · Kafka Streams · Kinesis</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="c2"><span class="st-tag st-stream">STREAM</span><span><span class="st-name">ETL / ELT Processing Core</span><span class="st-sub">Spark · PySpark · Databricks · Airflow · AWS + GCP</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="c3"><span class="st-tag st-wh">WAREHOUSE</span><span><span class="st-name">Dimensional Warehouse</span><span class="st-sub">Snowflake · SQL Server · Kimball · Data Vault 2.0</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="c4"><span class="st-tag st-gov">GOVERN</span><span><span class="st-name">PHI / PII Protection Controls</span><span class="st-sub">IAM · RBAC · encryption · lineage · schema versioning</span></span><span class="st-arrow">▸</span></button>
+            <div class="bp-connector"></div>
+            <button class="bp-stage" data-stage="c5"><span class="st-tag st-serve">SERVE</span><span><span class="st-name">Reporting &amp; ML Datasets</span><span class="st-sub">Power BI · Tableau · QuickSight · SageMaker · MLflow</span></span><span class="st-arrow">▸</span></button>
+          </div>
+        </div>
+        <div class="bp-side">
+          <div class="spec-card" id="spec-c"></div>
+          <div class="bp-log"><div class="lg-head">TELEMETRY // STEER PLATFORM</div><div id="log-c"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag">03 // PROFESSIONAL EXPERIENCE</div>
+      <h2>Enterprise Data Leadership</h2>
+      <p>Nine-plus years across three healthcare data organizations — from warehouse engineering to leading lakehouse architecture. Use the focus filter to highlight the work that matches your scope.</p>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">ALL FOCUS AREAS</button>
+      <button class="filter-btn" data-filter="lakehouse">LAKEHOUSE &amp; WAREHOUSING</button>
+      <button class="filter-btn" data-filter="streaming">STREAMING &amp; CDC</button>
+      <button class="filter-btn" data-filter="governance">GOVERNANCE &amp; QUALITY</button>
+      <button class="filter-btn" data-filter="leadership">LEADERSHIP &amp; DELIVERY</button>
+    </div>
+
+    <article class="job">
+      <div class="job-head"><h3>ApTask</h3><span class="job-role">LEAD DATA ENGINEER</span><span class="job-date">06/2023 — PRESENT</span></div>
+      <div class="job-metrics"><span class="jm">LATENCY ~5 MIN → &lt;5 SEC</span><span class="jm">SNOWFLAKE COST −35%</span><span class="jm">EPIC + CERNER INTEGRATION</span></div>
+      <ul>
+        <li data-focus="lakehouse">Architect and develop enterprise data lakehouse solutions using Snowflake, Databricks, Delta Lake, and cloud platforms to integrate healthcare, clinical, claims, and payer data from systems including Epic and Cerner.</li>
+        <li data-focus="streaming">Build scalable batch and real-time data pipelines using Python, PySpark, SQL, Apache Spark, Kafka, Apache Flink, and GCP Dataflow to support analytics and operational data requirements.</li>
+        <li data-focus="streaming">Improve real-time data processing and alerting latency from approximately five minutes to under five seconds through streaming pipeline optimization.</li>
+        <li data-focus="lakehouse">Develop and maintain ETL/ELT workflows using Apache Airflow, dbt, Apache NiFi, and MuleSoft to integrate data from enterprise applications, APIs, and healthcare systems.</li>
+        <li data-focus="governance">Establish data governance practices using Data Mesh principles, data contracts, OpenMetadata, dbt testing, and Great Expectations to improve data quality, discoverability, and consistency.</li>
+        <li data-focus="lakehouse">Optimize Snowflake workloads through query tuning, caching, autoscaling, and storage optimization, reducing platform costs by approximately 35%.</li>
+        <li data-focus="lakehouse">Design dimensional data models and semantic layers to support enterprise reporting and analytics through Power BI and Looker.</li>
+        <li data-focus="governance">Implement pipeline monitoring, data validation, lineage tracking, and anomaly detection to improve reliability and production support.</li>
+        <li data-focus="governance">Apply IAM, RBAC, encryption, secrets management, and service-account controls to protect sensitive healthcare information and support compliance requirements.</li>
+        <li data-focus="leadership">Collaborate with architects, analysts, data scientists, and business stakeholders to translate complex requirements into scalable data engineering solutions.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head"><h3>Banner Health</h3><span class="job-role">SENIOR DATA ENGINEER</span><span class="job-date">01/2021 — 05/2023</span></div>
+      <div class="job-metrics"><span class="jm">~$1M ANNUAL SAVINGS</span><span class="jm">50+ SYSTEMS INTEGRATED</span><span class="jm">TEAM OF 8 LED</span><span class="jm">RELEASE CYCLE −80%</span></div>
+      <ul>
+        <li data-focus="lakehouse">Designed and implemented cloud data engineering solutions, modernizing legacy AWS and Azure data environments into Databricks Delta Lakehouse and Snowflake platforms.</li>
+        <li data-focus="leadership">Contributed to cloud modernization and optimization initiatives that delivered approximately $1 million in annual cost savings.</li>
+        <li data-focus="streaming">Developed batch and streaming data pipelines using Python, PySpark, SQL, Apache Spark, Kafka, Apache Flink, and AWS Kinesis for operational, analytics, and reporting workloads.</li>
+        <li data-focus="lakehouse">Built and maintained ETL/ELT workflows using Apache Airflow, Informatica, and dbt, integrating data from more than 50 enterprise systems.</li>
+        <li data-focus="lakehouse">Optimized Spark and Databricks processing workloads, Delta Lake operations, and Snowflake queries to improve data processing efficiency and platform performance.</li>
+        <li data-focus="leadership">Led an eight-member engineering team, supporting technical design, code reviews, delivery standards, and engineering best practices.</li>
+        <li data-focus="leadership">Implemented CI/CD and infrastructure automation using Terraform, Kubernetes, and GitHub Actions, helping reduce release-cycle time by approximately 80%.</li>
+        <li data-focus="governance">Strengthened data governance and cataloging through Collibra, Unity Catalog, and OpenMetadata, improving metadata management, lineage, and data accessibility.</li>
+        <li data-focus="streaming">Developed and supported machine learning data workflows using MLflow, Databricks Feature Store, and Delta Live Tables.</li>
+        <li data-focus="governance">Implemented monitoring and observability using Prometheus, Grafana, Datadog, and Monte Carlo to identify pipeline failures, data anomalies, and SLA risks.</li>
+        <li data-focus="governance">Supported enterprise data security and compliance requirements, including HIPAA, SOC 2, and GDPR, through access controls and data protection practices.</li>
+      </ul>
+    </article>
+
+    <article class="job">
+      <div class="job-head"><h3>Steer Health</h3><span class="job-role">ETL &amp; DATA WAREHOUSE ENGINEER</span><span class="job-date">11/2017 — 12/2020</span></div>
+      <div class="job-metrics"><span class="jm">10M RECORDS / DAY</span><span class="jm">LATENCY HOURS → &lt;10 SEC</span><span class="jm">QUERY PERFORMANCE +40%</span><span class="jm">TEAM OF 5 GUIDED</span></div>
+      <ul>
+        <li data-focus="streaming">Developed and maintained secure, scalable ETL/ELT pipelines across AWS and GCP environments, processing approximately 10 million healthcare records daily.</li>
+        <li data-focus="lakehouse">Built data ingestion and transformation workflows using Python, SQL, Apache Spark, PySpark, Databricks, Delta Lake, and Apache Airflow.</li>
+        <li data-focus="streaming">Implemented change data capture and streaming integrations using Debezium, Apache Kafka, Kafka Streams, and AWS Kinesis, reducing data availability latency from hours to under ten seconds.</li>
+        <li data-focus="governance">Integrated healthcare data from multiple systems while maintaining appropriate controls for protected health information (PHI) and personally identifiable information (PII).</li>
+        <li data-focus="lakehouse">Designed and optimized Snowflake and SQL Server data warehouses using Kimball dimensional modeling, Star and Snowflake schemas, and Data Vault 2.0 methodologies.</li>
+        <li data-focus="lakehouse">Improved data warehouse query and reporting performance by approximately 40% through SQL optimization and data modeling improvements.</li>
+        <li data-focus="lakehouse">Developed and supported enterprise data integration workflows using Informatica, Talend, Python, SQL, and Apache Airflow.</li>
+        <li data-focus="governance">Implemented metadata management, data lineage, schema versioning, and governance practices using OpenMetadata and Unity Catalog.</li>
+        <li data-focus="governance">Applied IAM, RBAC, encryption, secrets management, and credential-rotation practices to strengthen data security.</li>
+        <li data-focus="streaming">Supported machine learning initiatives through AWS SageMaker, MLflow, feature engineering, and A/B testing workflows.</li>
+        <li data-focus="lakehouse">Developed analytical datasets and reporting solutions for Power BI, Tableau, and Amazon QuickSight.</li>
+        <li data-focus="leadership">Guided a five-member engineering team and improved delivery velocity by approximately 40% through collaboration and engineering best practices.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag">04 // TECHNICAL CAPABILITY MATRIX</div>
+      <h2>Core Architecture &amp; Engineering Domains</h2>
+      <p>The production stack behind the blueprints above — drawn directly from the resume's technical skills inventory.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="sk-tag">DOMAIN 01</div><h3>Cloud Platforms &amp; Infrastructure</h3><div class="spec-chips"><span class="chip">AWS</span><span class="chip">Azure</span><span class="chip">GCP</span><span class="chip">Terraform</span><span class="chip">CloudFormation</span><span class="chip">IaC</span><span class="chip">Cost Optimization</span></div></div>
+      <div class="skill-card"><div class="sk-tag">DOMAIN 02</div><h3>ETL/ELT &amp; Orchestration</h3><div class="spec-chips"><span class="chip">Python</span><span class="chip">PySpark</span><span class="chip">dbt</span><span class="chip">Airflow</span><span class="chip">ADF</span><span class="chip">Lakeflow</span><span class="chip">NiFi</span><span class="chip">Informatica</span></div></div>
+      <div class="skill-card"><div class="sk-tag">DOMAIN 03</div><h3>Streaming, Messaging &amp; CDC</h3><div class="spec-chips"><span class="chip">Kafka</span><span class="chip">Kafka Streams</span><span class="chip">Flink</span><span class="chip">Kinesis</span><span class="chip">Pub/Sub</span><span class="chip">Debezium</span><span class="chip">CDC</span></div></div>
+      <div class="skill-card"><div class="sk-tag">DOMAIN 04</div><h3>Lakehouse &amp; Warehousing</h3><div class="spec-chips"><span class="chip">Databricks</span><span class="chip">Snowflake</span><span class="chip">BigQuery</span><span class="chip">Delta Lake</span><span class="chip">Iceberg</span><span class="chip">Fabric / OneLake</span><span class="chip">Redshift</span></div></div>
+      <div class="skill-card"><div class="sk-tag">DOMAIN 05</div><h3>Data Modeling &amp; Architecture</h3><div class="spec-chips"><span class="chip">Dimensional Modeling</span><span class="chip">Kimball</span><span class="chip">Star / Snowflake Schema</span><span class="chip">Data Vault 2.0</span><span class="chip">Data Mesh</span><span class="chip">Data Contracts</span></div></div>
+      <div class="skill-card"><div class="sk-tag">DOMAIN 06</div><h3>Governance, Quality &amp; Security</h3><div class="spec-chips"><span class="chip">Unity Catalog</span><span class="chip">Collibra</span><span class="chip">OpenMetadata</span><span class="chip">Great Expectations</span><span class="chip">HIPAA</span><span class="chip">SOC 2</span><span class="chip">RBAC</span></div></div>
+      <div class="skill-card"><div class="sk-tag">DOMAIN 07</div><h3>DevOps, CI/CD &amp; Observability</h3><div class="spec-chips"><span class="chip">GitHub Actions</span><span class="chip">Docker</span><span class="chip">Kubernetes</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Datadog</span><span class="chip">Monte Carlo</span></div></div>
+      <div class="skill-card"><div class="sk-tag">DOMAIN 08</div><h3>BI, ML &amp; Healthcare Data</h3><div class="spec-chips"><span class="chip">Power BI</span><span class="chip">Tableau</span><span class="chip">Looker</span><span class="chip">MLflow</span><span class="chip">SageMaker</span><span class="chip">HL7 / FHIR</span><span class="chip">Epic · Cerner</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag">05 // VERIFIED CREDENTIALS</div>
+      <h2>Certifications &amp; Education</h2>
+      <p>Four cloud and data-platform certifications, verified on the resume.</p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert"><div class="c-tag">AMAZON WEB SERVICES</div><h3>AWS Certified Solutions Architect — Associate</h3><p>Cloud architecture on AWS: compute, storage, networking, and cost-optimized design.</p></div>
+      <div class="cert"><div class="c-tag">DATABRICKS</div><h3>Databricks Certified Data Engineer Associate</h3><p>Lakehouse engineering with Spark, Delta Lake, and Databricks workflows.</p></div>
+      <div class="cert"><div class="c-tag">MICROSOFT AZURE</div><h3>Microsoft Certified: Azure Data Engineer Associate</h3><p>Azure data pipelines, storage, and analytics engineering.</p></div>
+      <div class="cert"><div class="c-tag">SNOWFLAKE</div><h3>Snowflake SnowPro Core Certification</h3><p>Snowflake warehousing, SQL performance, and platform optimization.</p></div>
+    </div>
+    <div class="edu">
+      <div class="e-mark">BS</div>
+      <div><h3>Bachelor of Science in Computer Science</h3><p>University of the Punjab — academic foundation in computing, systems, and software engineering.</p></div>
+      <div class="e-date">2012 — 2016</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap reveal">
+    <div class="sec-head">
+      <div class="sec-tag">06 // DIRECT ARCHITECTURAL DISPATCH</div>
+      <h2>Connect with Humza Muhammad</h2>
+      <p>Available for Lead Data Architect and Senior Data Engineer roles: multi-cloud lakehouse modernization across AWS, Azure, and GCP, real-time Kafka/Flink streaming, and governed healthcare analytics.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-row"><span class="ic">@</span><div><div class="cl">Electronic Mail</div><a class="cv" href="mailto:hmuhammad.dev3425@gmail.com">hmuhammad.dev3425@gmail.com</a></div><button class="copy-btn" data-copy="hmuhammad.dev3425@gmail.com">COPY</button></div>
+        <div class="contact-row"><span class="ic">☎</span><div><div class="cl">Direct Telephone</div><a class="cv" href="tel:+17262272204">+1 (726) 227-2204</a></div><button class="copy-btn" data-copy="+1 (726) 227-2204">COPY</button></div>
+        <div class="contact-row"><span class="ic">in</span><div><div class="cl">LinkedIn</div><a class="cv" href="https://linkedin.com/in/humza-muhammadd" target="_blank" rel="noopener">linkedin.com/in/humza-muhammadd</a></div></div>
+        <div class="contact-row"><span class="ic">⌖</span><div><div class="cl">Location</div><div class="cv">San Francisco, CA 94114, USA</div></div></div>
+        <div class="contact-row"><span class="ic">◈</span><div><div class="cl">Availability</div><div class="cv">US Citizen · Remote (US) · No sponsorship required</div></div></div>
+      </div>
+      <div class="contact-card">
+        <form id="dispatchForm">
+          <div class="f-row"><label for="fName">Your Name</label><input id="fName" required placeholder="e.g. Alex Morgan"></div>
+          <div class="f-row"><label for="fEmail">Email Address</label><input id="fEmail" type="email" required placeholder="you@company.com"></div>
+          <div class="f-row"><label for="fScope">Architectural Scope</label>
+            <select id="fScope">
+              <option>Lead Data Architect / Senior Data Engineer Role</option>
+              <option>Multi-Cloud Lakehouse Modernization (AWS / Azure / GCP)</option>
+              <option>Real-Time Kafka / Flink Streaming &amp; CDC Pipelines</option>
+              <option>Healthcare Data Platform (HL7 / FHIR / HIPAA)</option>
+              <option>Other Data Engineering Scope</option>
+            </select></div>
+          <div class="f-row"><label for="fMsg">Project or Role Brief</label><textarea id="fMsg" required placeholder="Describe the role, platform, timeline, and what success looks like..."></textarea></div>
+          <button class="btn primary" type="submit" style="width:100%;justify-content:center">▸ PREPARE DIRECT DISPATCH</button>
+          <div class="form-note">// Submitting opens your mail client with a pre-addressed message to hmuhammad.dev3425@gmail.com. No data is stored on this page.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <span><b style="color:var(--ink)">HUMZA MUHAMMAD</b> · LEAD DATA ARCHITECT</span>
+    <span>San Francisco, CA 94114</span>
+    <span class="right">FIG. PORTFOLIO // REV 2026.12 · INGEST → WAREHOUSE → GOVERN → SERVE</span>
+  </div>
+</footer>
+
+<script>
+/* ============ THEME ============ */
+const themeBtn=document.getElementById('themeBtn');
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);themeBtn.textContent=t==='dark'?'◐ DARK':'◑ LIGHT';try{localStorage.setItem('hm-theme',t)}catch(e){}}
+setTheme((()=>{try{return localStorage.getItem('hm-theme')||'dark'}catch(e){return 'dark'}})());
+themeBtn.addEventListener('click',()=>setTheme(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+/* ============ NAV ============ */
+document.getElementById('burger').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+
+/* ============ HERO PACKET CANVAS ============ */
+const cv=document.getElementById('packets'),ctx=cv.getContext('2d');
+let W,H,lanes=[],packets=[];
+const LANE_COLORS=['#3b82f6','#22d3ee','#10b981','#f59e0b','#60a5fa','#34d399'];
+function sizeCanvas(){
+  const r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width;H=cv.height=r.height;
+  lanes=[];const n=Math.max(5,Math.floor(H/95));
+  for(let i=0;i<n;i++){const y=(H/(n+1))*(i+1)+ (Math.random()*22-11);lanes.push({y,color:LANE_COLORS[i%LANE_COLORS.length]});}
+  packets=[];
+  lanes.forEach((l,li)=>{const c=2+Math.floor(Math.random()*3);for(let k=0;k<c;k++)packets.push({lane:li,x:Math.random()*W,speed:.7+Math.random()*1.7,size:2+Math.random()*2.6});});
+}
+function drawPackets(){
+  ctx.clearRect(0,0,W,H);
+  lanes.forEach(l=>{
+    ctx.strokeStyle=l.color;ctx.globalAlpha=.14;ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(0,l.y);ctx.lineTo(W,l.y);ctx.stroke();
+    ctx.globalAlpha=.5;ctx.fillStyle=l.color;
+    [0.08,0.38,0.66,0.92].forEach(p=>{ctx.beginPath();ctx.arc(W*p,l.y,3,0,Math.PI*2);ctx.fill();});
+  });
+  ctx.globalAlpha=1;
+  packets.forEach(p=>{
+    const l=lanes[p.lane];p.x+=p.speed;if(p.x>W+30){p.x=-30;p.speed=.7+Math.random()*1.7;}
+    const g=ctx.createRadialGradient(p.x,l.y,0,p.x,l.y,p.size*5);
+    g.addColorStop(0,'#ffffff');g.addColorStop(.25,l.color);g.addColorStop(1,'transparent');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,l.y,p.size*5,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle=l.color;ctx.globalAlpha=.55;
+    ctx.fillRect(p.x-26,l.y-.8,26,1.6);ctx.globalAlpha=1;
+  });
+  requestAnimationFrame(drawPackets);
+}
+sizeCanvas();drawPackets();
+window.addEventListener('resize',sizeCanvas);
+
+/* ============ COUNT-UP ============ */
+function countUp(el){
+  const target=parseFloat(el.dataset.count),dur=1500,t0=performance.now();
+  function step(t){const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=Math.round(target*e);if(p<1)requestAnimationFrame(step);}
+  requestAnimationFrame(step);
+}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target);}})},{threshold:.35});
+io.observe(document.querySelector('.stats'));
+
+/* ============ SCROLL REVEAL ============ */
+const rio=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target);}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>rio.observe(el));
+
+/* ============ STACK TICKER ============ */
+const stack=['APACHE KAFKA','SNOWFLAKE','DBT','DATABRICKS','APACHE SPARK','PYSPARK','APACHE AIRFLOW','DELTA LAKE','APACHE ICEBERG','BIGQUERY','APACHE FLINK','DEBEZIUM CDC','TERRAFORM','KUBERNETES','MICROSOFT FABRIC','UNITY CATALOG','GREAT EXPECTATIONS','MLFLOW','POWER BI','AWS · AZURE · GCP'];
+const track=document.getElementById('tickerTrack');
+const seq=stack.map(s=>`<span><i>◆</i>${s}</span>`).join('');
+track.innerHTML=seq+seq;
+
+/* ============ TELEMETRY CONSOLE ============ */
+const teleLines=[
+  '<span class="t-dim">[BOOT]</span> telemetry stream attached · <span class="t-blue">3 production platforms</span>',
+  '<span class="t-dim">[APTASK]</span> streaming core nominal · alert latency <span class="t-amber">&lt;5s</span> (from ~5 min)',
+  '<span class="t-dim">[APTASK]</span> snowflake workload tuned · platform cost <span class="t-amber">−35%</span>',
+  '<span class="t-dim">[BANNER]</span> integration fabric · <span class="t-blue">50+ systems</span> flowing into Delta Lakehouse',
+  '<span class="t-dim">[BANNER]</span> modernization ledger · <span class="t-amber">~$1M/yr</span> savings realized',
+  '<span class="t-dim">[STEER]</span> CDC pipeline throughput · <span class="t-blue">10M records/day</span> · latency &lt;10s',
+  '<span class="t-dim">[GOVERN]</span> lineage + quality gates · <span class="t-amber">0 ungoverned datasets</span> promoted',
+  '<span class="t-dim">[SERVE]</span> semantic layer published · Power BI / Looker consumers synced'
+];
+const teleEl=document.getElementById('telemetry');let ti=0;
+function teleTick(){
+  const show=[];for(let k=0;k<3;k++)show.push(teleLines[(ti+k)%teleLines.length]);
+  teleEl.innerHTML=show.join('\n')+'\n<span class="cursor"></span>';
+  ti=(ti+1)%teleLines.length;
+}
+teleTick();setInterval(teleTick,2600);
+
+/* ============ BLUEPRINT SPECS ============ */
+const SPECS={
+ a1:{tag:'STAGE 01 // INGEST',name:'Clinical, Claims & Payer Sources',body:'Enterprise healthcare data lands from EHR and payer systems — including Epic and Cerner — alongside enterprise applications and APIs. Ingestion is designed for clinical, claims, and payer datasets with validation at the boundary, so downstream lakehouse zones only ever see contract-conforming records.',chips:['Epic','Cerner','APIs','Claims Data','HL7 / FHIR'],metric:'3',mlbl:'Source families integrated'},
+ a2:{tag:'STAGE 02 // STREAM',name:'Real-Time Streaming Core',body:'Batch and real-time pipelines built on Python, PySpark, SQL, Apache Spark, Kafka, Apache Flink, and GCP Dataflow. Streaming optimization on this core cut real-time processing and alerting latency from approximately five minutes to under five seconds.',chips:['Kafka','Apache Flink','GCP Dataflow','PySpark','Spark'],metric:'~5min → <5s',mlbl:'Alert latency after optimization'},
+ a3:{tag:'STAGE 03 // WAREHOUSE',name:'Lakehouse & Warehouse Layer',body:'Enterprise lakehouse on Databricks and Delta Lake with Snowflake as the analytical warehouse. Snowflake workloads are tuned through query optimization, caching, autoscaling, and storage optimization — the combination that reduced platform costs by approximately 35%.',chips:['Databricks','Delta Lake','Snowflake','Query Tuning','Autoscaling'],metric:'−35%',mlbl:'Snowflake platform cost'},
+ a4:{tag:'STAGE 04 // GOVERN',name:'Governance & Quality Mesh',body:'Governance runs as a mesh, not a bottleneck: Data Mesh principles, data contracts, OpenMetadata cataloging, dbt testing, and Great Expectations validation. Pipeline monitoring, lineage tracking, and anomaly detection keep production reliable, while IAM, RBAC, encryption, and secrets management protect sensitive healthcare information.',chips:['Data Mesh','Data Contracts','OpenMetadata','dbt Tests','Great Expectations','IAM / RBAC'],metric:'24/7',mlbl:'Monitoring, lineage & anomaly detection'},
+ a5:{tag:'STAGE 05 // SERVE',name:'Semantic Analytics Layer',body:'Dimensional data models and semantic layers expose governed, analytics-ready datasets to enterprise reporting through Power BI and Looker — one definition of every metric, consumed everywhere.',chips:['Dimensional Models','Semantic Layers','Power BI','Looker'],metric:'1',mlbl:'Governed definition per metric'},
+ b1:{tag:'STAGE 01 // INGEST',name:'50+ Enterprise Systems',body:'ETL/ELT integration fabric built with Apache Airflow, Informatica, and dbt, pulling operational, analytics, and reporting data from more than 50 enterprise systems into a single modern platform.',chips:['Airflow','Informatica','dbt','50+ Sources'],metric:'50+',mlbl:'Enterprise systems integrated'},
+ b2:{tag:'STAGE 02 // STREAM',name:'Batch & Streaming Pipelines',body:'Batch and streaming pipelines in Python, PySpark, SQL, Apache Spark, Kafka, Apache Flink, and AWS Kinesis — engineered for operational, analytics, and reporting workloads with optimized Spark and Databricks processing underneath.',chips:['PySpark','Kafka','Flink','AWS Kinesis','Spark'],metric:'2',mlbl:'Processing modes: batch + streaming'},
+ b3:{tag:'STAGE 03 // WAREHOUSE',name:'Databricks Delta Lakehouse + Snowflake',body:'Legacy AWS and Azure data environments modernized into a Databricks Delta Lakehouse with Snowflake. The modernization and optimization program delivered approximately $1 million in annual cost savings while improving processing efficiency and platform performance.',chips:['Databricks','Delta Lake','Snowflake','AWS','Azure'],metric:'~$1M/yr',mlbl:'Annual cost savings delivered'},
+ b4:{tag:'STAGE 04 // GOVERN',name:'Catalog, Lineage & Observability',body:'Governance and cataloging through Collibra, Unity Catalog, and OpenMetadata improved metadata management, lineage, and data accessibility. Observability with Prometheus, Grafana, Datadog, and Monte Carlo surfaces pipeline failures, anomalies, and SLA risks early — under HIPAA, SOC 2, and GDPR controls.',chips:['Collibra','Unity Catalog','Monte Carlo','Datadog','HIPAA · SOC 2 · GDPR'],metric:'4',mlbl:'Observability systems watching every pipeline'},
+ b5:{tag:'STAGE 05 // SERVE',name:'ML & Analytics Delivery',body:'Machine learning data workflows run on MLflow, Databricks Feature Store, and Delta Live Tables. Delivery is automated with Terraform, Kubernetes, and GitHub Actions CI/CD — cutting release-cycle time by approximately 80% — led by an eight-member engineering team.',chips:['MLflow','Feature Store','Delta Live Tables','Terraform','GitHub Actions'],metric:'−80%',mlbl:'Release-cycle time · team of 8 led'},
+ c1:{tag:'STAGE 01 // INGEST',name:'CDC Capture Layer',body:'Change data capture and streaming integrations with Debezium, Apache Kafka, Kafka Streams, and AWS Kinesis capture source-system changes as they happen — reducing data availability latency from hours to under ten seconds.',chips:['Debezium','Kafka','Kafka Streams','Kinesis','CDC'],metric:'hrs → <10s',mlbl:'Data availability latency'},
+ c2:{tag:'STAGE 02 // STREAM',name:'ETL / ELT Processing Core',body:'Secure, scalable ETL/ELT pipelines across AWS and GCP processing approximately 10 million healthcare records daily — ingestion and transformation built on Python, SQL, Apache Spark, PySpark, Databricks, Delta Lake, and Apache Airflow, with Informatica and Talend in the integration mix.',chips:['Spark','PySpark','Databricks','Airflow','AWS + GCP'],metric:'10M/day',mlbl:'Healthcare records processed'},
+ c3:{tag:'STAGE 03 // WAREHOUSE',name:'Dimensional Warehouse',body:'Snowflake and SQL Server warehouses designed with Kimball dimensional modeling, Star and Snowflake schemas, and Data Vault 2.0. SQL optimization and modeling improvements lifted warehouse query and reporting performance by approximately 40%.',chips:['Snowflake','SQL Server','Kimball','Data Vault 2.0','Star Schema'],metric:'+40%',mlbl:'Query & reporting performance'},
+ c4:{tag:'STAGE 04 // GOVERN',name:'PHI / PII Protection Controls',body:'Healthcare data integrated under strict PHI and PII controls: IAM, RBAC, encryption, secrets management, and credential rotation — with metadata management, data lineage, and schema versioning through OpenMetadata and Unity Catalog.',chips:['PHI / PII','IAM / RBAC','Encryption','Lineage','Schema Versioning'],metric:'100%',mlbl:'Pipelines under access control'},
+ c5:{tag:'STAGE 05 // SERVE',name:'Reporting & ML Datasets',body:'Analytical datasets and reporting solutions for Power BI, Tableau, and Amazon QuickSight, plus ML support through AWS SageMaker, MLflow, feature engineering, and A/B testing — delivered by a guided five-member team that improved delivery velocity by approximately 40%.',chips:['Power BI','Tableau','QuickSight','SageMaker','MLflow'],metric:'+40%',mlbl:'Delivery velocity · team of 5 guided'}
+};
+const LOGS={
+ a:['<span class="lg-dim">[INGEST]</span> epic.cerner feed · <span class="lg-blue">contract OK</span>','<span class="lg-dim">[STREAM]</span> flink job checkpoint · latency <span class="lg-amber">&lt;5s</span>','<span class="lg-dim">[WAREHOUSE]</span> snowflake autoscale · cost index <span class="lg-amber">−35%</span>','<span class="lg-dim">[GOVERN]</span> dbt tests + great expectations · <span class="lg-blue">all green</span>','<span class="lg-dim">[SERVE]</span> semantic layer · power bi / looker synced'],
+ b:['<span class="lg-dim">[INGEST]</span> 50+ systems · airflow dag run <span class="lg-blue">complete</span>','<span class="lg-dim">[STREAM]</span> kinesis → spark structured streaming nominal','<span class="lg-dim">[WAREHOUSE]</span> delta optimize · savings ledger <span class="lg-amber">~$1M/yr</span>','<span class="lg-dim">[GOVERN]</span> monte carlo monitors · <span class="lg-blue">0 SLA breaches</span>','<span class="lg-dim">[SERVE]</span> feature store publish · release cycle <span class="lg-amber">−80%</span>'],
+ c:['<span class="lg-dim">[INGEST]</span> debezium cdc · lag <span class="lg-amber">&lt;10s</span>','<span class="lg-dim">[STREAM]</span> throughput · <span class="lg-blue">10M records/day</span>','<span class="lg-dim">[WAREHOUSE]</span> kimball marts refreshed · query perf <span class="lg-amber">+40%</span>','<span class="lg-dim">[GOVERN]</span> phi/pii policy check · <span class="lg-blue">passed</span>','<span class="lg-dim">[SERVE]</span> quicksight dashboards · delivery velocity <span class="lg-amber">+40%</span>']
+};
+function renderSpec(key){
+  const s=SPECS[key];if(!s)return;
+  const panel='spec-'+key[0];
+  document.getElementById(panel).innerHTML=
+    `<h4>${s.tag}</h4><h3>${s.name}</h3><p>${s.body}</p>`+
+    `<div class="spec-chips">${s.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`+
+    `<div class="spec-metric"><div class="m-num">${s.metric}</div><div class="m-lbl">${s.mlbl}</div></div>`;
+  document.getElementById('log-'+key[0]).innerHTML=LOGS[key[0]].join('<br>');
+}
+['a1','b1','c1'].forEach(renderSpec);
+document.querySelectorAll('.bp-stage').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const panel=btn.closest('.bp-panel');
+    panel.querySelectorAll('.bp-stage').forEach(b=>b.classList.remove('sel'));
+    btn.classList.add('sel');renderSpec(btn.dataset.stage);
+  });
+});
+document.querySelectorAll('.bp-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.bp-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.bp-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.bp).classList.add('active');
+  });
+});
+
+/* ============ EXPERIENCE FILTER ============ */
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    document.querySelectorAll('.job li').forEach(li=>{
+      li.classList.remove('dim','hl');
+      if(f!=='all'){ if(li.dataset.focus===f) li.classList.add('hl'); else li.classList.add('dim'); }
+    });
+  });
+});
+
+/* ============ COPY BUTTONS ============ */
+document.querySelectorAll('.copy-btn').forEach(b=>{
+  b.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='COPIED ✓';}
+    catch(e){b.textContent='COPY FAILED';}
+    setTimeout(()=>b.textContent='COPY',1600);
+  });
+});
+
+/* ============ CONTACT FORM → MAILTO ============ */
+document.getElementById('dispatchForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const name=document.getElementById('fName').value.trim();
+  const email=document.getElementById('fEmail').value.trim();
+  const scope=document.getElementById('fScope').value;
+  const msg=document.getElementById('fMsg').value.trim();
+  const subject=encodeURIComponent(`[Portfolio Dispatch] ${scope} — ${name}`);
+  const body=encodeURIComponent(`Name: ${name}\nEmail: ${email}\nScope: ${scope}\n\n${msg}\n\n— Sent from Humza Muhammad's portfolio`);
+  window.location.href=`mailto:hmuhammad.dev3425@gmail.com?subject=${subject}&body=${body}`;
+});
+</script>
+</body>
+</html>
